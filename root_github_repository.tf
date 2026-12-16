@@ -447,20 +447,6 @@ module "github_file_upload_data_repository" {
   }
 }
 
-module "github_backend_checks_utils_repository" {
-  count           = local.apply_repository
-  source          = "./da-terraform-modules/github_repository_secrets"
-  repository_name = "nationalarchives/tdr-backend-checks-utils"
-  secrets = {
-    WORKFLOW_PAT      = data.aws_ssm_parameter.enterprise_access_token.value
-    SLACK_WEBHOOK     = data.aws_ssm_parameter.slack_webhook_url.value
-    GPG_PASSPHRASE    = data.aws_ssm_parameter.enterprise_gpg_passphrase.value
-    GPG_PRIVATE_KEY   = data.aws_ssm_parameter.enterprise_gpg_private_key.value
-    SONATYPE_USERNAME = data.aws_ssm_parameter.sonatype_username.value
-    SONATYPE_PASSWORD = data.aws_ssm_parameter.sonatype_password.value
-  }
-}
-
 module "github_backend_checks_results_repository" {
   count           = local.apply_repository
   source          = "./da-terraform-modules/github_repository_secrets"
